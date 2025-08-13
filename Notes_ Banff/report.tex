@@ -1,0 +1,75 @@
+\documentclass[reqno]{amsart}
+\frenchspacing
+\sloppy
+\usepackage{setspace}
+%\setstretch{1.2}
+\usepackage[a4paper, left=3.5cm, right=3.5cm, top=3cm]{geometry}
+\usepackage{amssymb, amsthm, epsf, epsfig}
+\usepackage{amsmath}
+\usepackage{verbatim}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{dsfont}
+\usepackage{wrapfig}
+\usepackage[shortlabels]{enumitem}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{esvect}
+ 
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\V}{{\mathbb{V}\mbox{ar}}} 
+\newcommand{\diff}{\Delta}
+\newcommand{\pt}[1]{\textbf{#1}}
+\newcommand{\UC}{(\textcolor{magenta}{'under construction'})}
+\newcommand{\map}[1]{\textbf{#1}}
+
+\title{Differential transcendence in combinatorics}
+
+\author{Eva-Maria Hainzl, Charlotte Hardouin, Marni Mishna, Sarah Selkirk} 
+
+\begin{document} 
+\maketitle
+In the study of discrete structures, enumerative data can be encoded in the coefficients of a formal power series, its \emph{generating function}. These generating functions are often implicitly described by a functional equation that encode a recurrence relation. In particular, we consider \emph{iterative equations} for the generating function $f(t)$ that are of the form
+\[
+    f(t) = P\left(t,f\big(R(t)\big),f\big(R(R(t))\big),\dots, f\left(R^{k}(t)\right)\right)
+\]
+where $R(t)$ is a rational function, $P$ is a polynomial and $n$ is the \emph{order} of the equation.\\
+
+For example, we might be interested in the number of complete 2-3 trees with $n$ leaves (see page 3 in [2]). Since we can generate this trees by taking a complete 2-3 tree and replace each leaf with a vertex of degree 2 or a vertex of degree three, their generating function $f(t)$, where the variable $t$ counts the number of leaves, satisfies the equation
+\[
+    f(t) = t + f\left(t^2+t^3\right).
+\]
+
+In general, solving such an equation is quite the challenge. So it became a very active area of research to extract information on the properties of the solution $f(t)$ from the functional equation itself. One property that impacts in particular the computational complexity of computing the coefficients is whether a solution is differentially transcendental or not.\\
+
+A generating function $f$ is called \emph{differentially transcendental} over the field of rational functions $K=\C (t)$ if, for any integer $n$ and any polynomial $P$ over $K$ with $n+1$ arguments, $P(t,f,f',\dots, f^{(n)})\ne 0$. Recently, solutions to linear iterative functional equation, where $R(t) = t^p$ for $p\in \Z_{>1}$, $R(t)=t+q$ or $R(t)=qt$ for $q\in \C^\times$ were proven to satisfy a dichotomy: either they are rational or differentially transcendental [1]. Further, if the equation is of the form
+\[
+    f(R(t))= a(t)f(t)+b(t)
+\]
+where $a(t), b(t)$ are rational and $R(t)$ satisfies certain conditions, the solution either satisfies a \emph{linear} differential equation or it is differentially transcendental [2].\\
+
+We identified several interesting directions to extend these results:
+\begin{enumerate}
+        \item Second (and higher) order linear equations motivated by examples in tree enumeration
+        \item First order non-linear equations motivated by results of Nishioka and Nishioka [3] and Borwein [4]
+        \item Linear systems.
+\end{enumerate}
+
+Indeed we found several compelling examples of equations in these categories describing for example the generating function of non-plane binary trees (OEIS A001190) or the Molien series of upper triangular matrices over $GF(k)$ (OEIS A008645, A008648, A008650, A008652).\\
+
+Our next goal is to prove that the Borwein condition in [4] is generally satisfied for linear higher order equations which do not fall into the regime in [1] and prove that solutions are either rational or differentially algebraic.
+
+\section{References}
+[1] Adamczewski, B., Dreyfus, T. and Hardouin, C. (2020). Hypertranscendence and linear difference equations. Journal of the American Mathematical Society. 34. 1. 10.1090/jams/960. \\ 
+
+[2] Di Vizio L., Fernandes G. and Mishna M. (2023). Inhomogeneous order 1 functional equations with applications to combinatorics. arXiv:2309.07680\\ 
+
+[3] Nishioka K. and Nishioka S. (2015). Autonomous equations of Mahler type and transcendence. Tsukuba J. Math. Vol. 39 No. 2.\\
+
+[4] Borwein P. (1989). Hypertranscendence of the Functional Equation $g(x^2) = [ g(x)]^2 + cx$. Proceedings of the American Mathematical Society, Vol. 107, No. 1
+\end{document}
+
+

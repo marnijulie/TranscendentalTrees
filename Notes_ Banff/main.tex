@@ -1,0 +1,376 @@
+\documentclass[reqno]{amsart}
+\frenchspacing
+\sloppy
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage[a4paper, left=3.5cm, right=3.5cm, top=3cm, bottom=3.5cm]{geometry}
+\usepackage{amssymb, amsthm, epsf, epsfig}
+\usepackage{amsmath}
+\usepackage{verbatim}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{dsfont}
+\usepackage{wrapfig}
+\usepackage[shortlabels]{enumitem}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{esvect}
+
+
+\newtheorem{theo}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\newtheorem{obs}{Observation}
+\theoremstyle{definition}
+\newtheorem{df}{Definition}
+\newtheorem{ex}{Example}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark} 
+\newtheorem{ack}{Acknowledgment} 
+ 
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\V}{{\mathbb{V}\mbox{ar}}} 
+ 
+\title{Notes from Banff}
+\author{} 
+
+\begin{document}
+\maketitle
+\section{First day}
+\noindent \textbf{Some background:}
+Solutions to equations of the form
+\begin{enumerate}
+    \item $f(R(t)) = f(t)+b(t)$
+    \item $f(R(t)) = a(t)f(t)$
+    \item $f(R(t)) = a(t)f(t)+b(t)$
+\end{enumerate}
+with rational $a(t), b(t), R(t)$ are always 
+\begin{enumerate}
+    \item either rational or differentially transcendental
+    \item either algebraic or differentially transcendental
+    \item either D-finite of order 1 or differentially transcendental.
+\end{enumerate}~\\
+
+
+Our first idea was to investigate the following question:\\
+\textbf{Question 1.} What nature is the solution of an equation of the form
+\[
+    f\Big(R\big(R(t)\big)\Big) = a(t)f\big(R(t)\big)+b(t)f(t)+c(t) \;?
+\]
+~\\
+\noindent\textbf{Task 1.} There might be hints in some paper of Fayolle, Rachel, Francesci?\\
+\textbf{Task 2.} Can we find combinatorial examples for such an equation?
+
+\subsection{Sarahs lecture}
+An example for an equation of the form $(2)$ above is given by Grabner and Woess who were looking at walks on the \emph{Sierpinski Graph}.\\
+
+The decomposition of these walks is illustrated in Figure~\ref{fig:sierp}, where one flattens the fractal by exchanging a tringle with an inscribed upsidedown triangle by a simple triangle and changes the walk simultanously. If we undo this flattening, we exchange each step by a walk on a restricted substructure. Hence, we have to count
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.9\textwidth, page=1]{sirpiensky.pdf}
+        \caption{The original walk on the graph}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering \includegraphics[width=0.9\textwidth, page=2]{sirpiensky.pdf}
+        \caption{The flattened version of the walk}
+    
+    \end{subfigure}
+    \caption{A walk on the Sierpinski graph and its associated flattened walk}
+    \label{fig:sierp}
+\end{figure}
+
+\begin{enumerate}
+    \item[(a)] Walks on a substructure not including an exit point (which are the endpoints of a triangle with one upside down triangle in it)
+    \item[(b)] Walks from start to an exit point for the first time.
+\end{enumerate}
+Then the generating function $G(t)$ of walks is given by
+\[
+    G(t) = a(t) G(b(t)).
+\]
+In particular, after calculation $a(t)$ and $b(t)$ by using the adjacency matrices of the Sierpinski graph, we obtain
+\[
+    G\left(\frac{t^2}{4-3t}\right) = \frac{(2+t)(4-3t)}{(4+t)(2-t)}G(t).
+\]
+\section{Second day}
+
+New day, new fun. We started off by exploring further...\\
+\textbf{Task 3.} Work out the functional equations of the paper by S.Wagner and E.Teufel.\\
+
+We also realised that there is another interesting question related to Question 1:\\
+\textbf{Question 2.} What nature are the solutions to an equation systems of the form
+\begin{align*}
+    f_1(R(t)) &= a_1(t)f_1(t) + b_1(t)f_2(t) + c_1(t)\\
+    f_2(R(t)) &= a_2(t)f_1(t) + b_2(t)f_2(t) + c_2(t)
+\end{align*}
+where $a_{1,2}(t), b_{1,2}(t), c_{1,2}(t)$ are rational?\\
+
+Then we had a look into the proof of Marni and Luzia's theorem on the equations $f(R(t))=f(t)+b(t)$.\\
+
+\subsection{An additional remark from Charlotte}
+We are given a field automorphism $\phi: K\rightarrow K$ we want to find a solution to the equation
+\[
+    G(R(t))= G(t)+b(t).
+\]
+That is in algebraic terms a solution
+\[
+    \phi(G) = G+b(t).
+\]
+Examples include $K=\C(t)$ or $K$ the meromorphic functions on $\C$ etc where $\phi(f(t) = f(R(t))$ with $R(t)$ rational.\\
+Our main question is whether my solution $G$ is $\frac{d}{dt}$-differentially transcendental over $\C(t)$? In other terms, are $G,G',\dots G^{(n)},\dots$ algebraically independent? We illustrate the usual steps in the proof along the following example.
+
+\begin{ex}
+    The Gamma function satisfies $\Gamma(t+1)=t\Gamma(t)$. So here $\phi(g(t))=g(t+1)$.\\
+    Further
+    \[
+        \Gamma'(t+1) = t\Gamma'(t)+\Gamma(t).
+    \]
+    Thus, the log derivative gives us
+    \[
+        \frac{\Gamma'}{\Gamma}(t+1) = \frac{\Gamma'(t)}{\Gamma(t)}+\frac{1}{t}
+    \]
+    and we obtain the equation
+    \[
+        h(t+1)=h(t)+b(t)
+    \]
+    for the function $h=\Gamma'/\Gamma$. Now if $\Gamma, \Gamma',\dots$ would be algebraically independent over $\C (t)$, then the same would be true for $h,h',\dots $. Now assume $Q$ is the minimal polynomial such that
+    $Q(t,h,h',\dots,h^{(n)}) = 0$. Note that we can check that $h^{(k)}(t+1) = h^{(k)}(t)+b^{(k)}(t)$. So
+    \[
+        Q(t+1,h(t+1),\dots h^{(n)}) = Q(t+1,
+h(t)+b(t),\dots, h^{(n)}(t)+ b^{(n)}(t)) = 0  \]
+    By polynomial elimination we can derive that we can find a new polynomial of smaller degree that $h,h',\dots$ satisfy unless there are complex numbers $\lambda_0,\dots,\lambda_n$ and $g \in \C (t)$ such that
+    \[
+        \lambda_0 h+\lambda_1 h'+\dots +\lambda_n h^{(n)} = g.
+    \]
+    Now we evaluate this equation at $t+1$, apply the identity $h^{(k)}(t+1) = h^{(k)}(t)+b^{(k)}(t)$ and subtract the equation above such that we obtain
+    \[
+        \lambda_0 \frac{1}{t}+\lambda_1 \left(\frac{1}{t}\right)'+\dots + \lambda_n \left(\frac{1}{t}\right)^{(n)} = g(t+1)-g(t).
+    \]
+    Now we see that zero is a pole to the left and to the right every pole is shifted by $1$. So there would be more poles to the right than to the left which is impossible and the equation cannot hold. Hence, $\Gamma$ is transcendental.
+\end{ex}
+
+\section{Third day}
+Wednesday started off productive. We found some non-linear and linear examples to Question 1.\\
+\textbf{Results of Task 2.} We found some non-linear Mahler equations that might be interesting to investigate, like the equation of the Wedderburn-Etherington sequence 
+\[
+    A(x) = x+\frac{1}{2}\left(A(x)^2+A\left(x^2\right)\right)
+\]
+or the functional equation for rooted (non-plane) ternary trees on $n$ vertices
+\[
+    A(x) = 1+ \frac{1}{6}x\left(A\left(x\right)^3+3A(x)A\left(x^2\right)+2A\left(x^3\right)\right).
+\]
+
+Further, we also noted examples of complete trees where the vertex degrees of a level always have to be in disjoint sets $S_1, S_2, \dots S_k$. For example, $S_1=\{2\}, S_2=\{4\}$ gives trees where vertex degrees of a level are always two or always four. Their generating function satisfies the equation
+\[
+    T(t) = t + T(t^2)+T(t^4)
+\]
+The solution in this case is rational. In particular, the $2n$-th coefficient of $T(t)$ is the $n$-th Fibonacci number. 
+Another example would be given by the equation
+\[
+    T(t) = t+ T(R(t))+T(R(R(t)))
+\]
+where $R(t)=t^2+t^3$. The equation describes another family of trees with colored vertices.
+
+\subsection{The Wedderburn-Etherington equation}
+Flajolet claims that Otter et al proved that the solution is transcendental but the result by the Japanese guys suggests otherwise. \\
+
+\textbf{Check of the japanese theorem.} Let $K$ be a field of charactistic $0$, like $\C (x)$ and let $\tau : K \rightarrow K$ be a surjective morphism (in our case $\tau : f(x) \mapsto f(x^2)$). Further, let $D$ be a derivation of $K$ s.t. $D\tau = s\tau D$ with $s\in K^\times$. \\
+
+In our case, $K=\C (x)$, $\tau : f(x) \mapsto f(x^2)$ and $D = x\frac{d}{dx}$. Then it is straightforward to check that $D\tau = 2\tau D$. \\
+
+\begin{theo}[S.Nishioka]
+    \[
+        (E) \quad \tau (y) = ay^d+c
+    \]
+    with $a,c \in K^\times$, $d\in \Z_{>1}$. The following are equivalent:
+    \begin{enumerate}
+        \item there exists a solution A of (E) in some nice field $U \sup K$ which is differentially algebraic over $K$
+        \item the following condition is satisfied 
+        \[
+            (\ast) \quad d\frac{Dc}{c} = \frac{D(\tau(c/a))}{\tau(c/a)}
+        \]
+    \end{enumerate}
+\end{theo}
+
+\begin{theo}[S.Nishioka]
+    Assume $\{c\in K \mid Dc = 0\}=\{c\in K \mid \tau(c)=c\}=C$ is an algebraically closed field. If $(\ast)$ is true then (E) has an algebraic solution. 
+\end{theo}
+
+So let us check this theorem with the Wedderburn-Etherington equation:
+\begin{align*}
+    A(x) &= x+\frac{1}{2}\left(A(x)^2+A(x^2)\right) \quad \longrightarrow \quad Y(x^2) = a Y(x)^2+c\\
+A(x^2) &= -\left(A(x)^2-2A(x)\right)-2x\\
+&= -(A(x)-1)^2+1-2x\\
+A(x^2)-1 &= -(A(x)-1)^2-2x 
+\end{align*}
+Thus, $a=-1, c=-2x, d=2$ and then
+\[
+    \frac{D(\tau(c/a))}{\tau(c/a)} = \frac{4x^2}{2x^2}=2.
+\]
+Thus, there exists SOME algebraic solution. 
+However, this might not be the power series solution we are talking about. So we cannot conclude anything.\\
+Though we can compute the algebraic solution which equals $h(x) = \gamma \sqrt{2x}$, where $\gamma$ is the root of
+\[
+    \gamma^2+\frac{\gamma}{\sqrt{2}}+1 = 0.
+\]
+
+Similarly, we can reformulate the equation
+\[
+    A(x) = 1+\frac{x}{2}\left(A(x)^2+A(x^2)\right)
+\]
+to the equation
+\[
+    [\sqrt{x}A(x)](x^2)-\frac{1}{x} = - \left(\sqrt{x}A(x) - \frac{1}{x}\right)^2-2
+\]
+which satisfies the conditions of Theorem 2 for $Y(x) = \sqrt{x}A(x)-1/\sqrt{x}, a=-1,c=-2,d=2$.\\
+
+\textbf{Borwein's take on this.} Borwein called the solution to $g(x^2)=g(x)^2+2$ the Wedderburn function. Its functional inverse $G(t)$ satisfies the equation
+\[
+    G(t) = G(t^2+2)
+\]
+and its logarithm $F = \log G$ thus satisfies
+\[
+    2F(t) = F(t^2+2)
+\]
+to which he applies the following theorem that he proved.
+\begin{theo}[Borwein]
+    Suppose $F$ is analytic on $[\delta,\infty)$ and $F$ satisfies a functional equation 
+    \[
+        \alpha F(x) = F(x^2+c)
+    \]
+    where $\alpha\ne 1$ and $c>0$. Then $F$ satisfies no algebraic differential equation.
+\end{theo}
+Indeed, Mahler and Wedderburn showed that $g(x)$ is analytic on an interval $(0,\beta)$ and monotone decreasing with $g(0) = \infty$ and thus concludes that $F$ satisfies the conditions of his theorem. Consequently, $F$ and $g$ are hypertranscendental.\\
+
+\textbf{Charlotte's proof that the inverse is hypertranscendental if $F$ is hypertranscendental.} Note that 
+\[
+    (f^{-1})' = \frac{1}{f'(f^{-1})}, \dots , f^{(k)}(f^{-1}) \in \C ( (f^{-1})^{(k)})
+\]
+If $f^{-1}$ is differentially algebraic over $\C$, then $trdeg_{\C}(\C((f^{-1})^{(k)}))<\infty$, so there exists an algebraic relation among the derivatives $f^{(k)}(f^{-1})$ over $\C$. 
+
+\section{Fourth day}
+
+Summary for the afternoon presentation:
+\begin{enumerate}
+    \item Second order equations
+    \begin{enumerate}
+        \item Tree examples ($R(t) = t^2$ gives the Fibonacci numbers and $R(t) = t^2+t^3$ these weird trees) 
+        \item Self-similar graphs
+    \end{enumerate}
+    \item Nishioka / Borwein Equations
+    \begin{enumerate}
+        \item Non-Plane Binary trees
+        \[
+            T = \circ + \circ  \times \mbox{SET}_{2}(T)
+        \]
+        where $|\circ |=1$, (probably) have a hypertranscendental solution
+        \item Are there others?
+    \end{enumerate}
+    \item Additional linear equations
+    \begin{enumerate}
+        \item \textbf{Conjecture}: The Molien series of upper triangular matrices over $GF(k)$ is given by
+        \[
+            A(x) = \frac{x}{1-x^2}A\left(x^k\right).
+        \]
+        Since it is a Mahler equation the solution is either rational or hypertranscendental. A paper says they are all rational.
+    \end{enumerate}
+    \item Systems of equations
+\end{enumerate}
+
+\subsection{Presentation outline}
+\begin{itemize}
+    \item Introduce iterative equations (maybe via tree example) and explain classification of power series solutions
+    \item Present what we know about 1st order linear equations
+    \item Present what we know of higher order Mahler equations 
+    \item Two main directions for extensions:
+    \begin{itemize}
+        \item Second (and higher) order equations: e.g. tree example
+        \item Non-linear equations: Nishioka / Borwein Equations like the one for non-plane binary trees
+    \end{itemize}
+    \item Examples:
+    \begin{itemize}
+        \item Fibonacci tree example and the weird trees (higher order linear)
+        \item Non-plane binary trees (first order non-linear)
+    \end{itemize}
+\end{itemize}
+
+\subsection{Open conjecture found by Charlotte}
+If a solutions $y(t)$ of a Mahler equation $y(t^p)=P(y)$ is not rational, then $y(t),y(t^q),\dots, y(t^{q^n})$ with $\gcd(p,q)=1$ are algebraically independent.
+
+\section{Fifth day}
+
+We went shortly through the arguments in Borwein's paper on hypertranscendence of the Wedderburn function. 
+In essence we reformulate the equation as above to
+\[
+    g(z^2)=g(z)^2+2
+\]
+and take the functional inverse $G= g^{-1}$ such that $G(x)^2 = G(x^2+2)$. If $F=\log G$, then $F$ satisfies
+\[
+    2F(x) = F(x^2+2)
+\]
+to which we can apply Theorem 1 in Borwein because $g(z)=-A(z)+1/z$ and therefore has a pole at $z=0$ and monotonely decreases along the positive reals.\\
+
+\subsection{Open questions}
+\begin{enumerate}
+    \item Find conditions of $\ell \in \Q^+(z), n \in \Q^+(z)$ in of functional equations for binary trees 
+    \[
+        A(z) = \ell(z)+n(z)\left(A(x^2)+A(x)^2\right)
+    \]
+    that fit either in Borwein's Theorem or Nishioka's
+    \item For ternary trees, can one get righ of the mixed terms by factorization of by difference elimination
+    \item Find criterias for second order 
+    \[
+        F(R(R(t))) + F(R(t)) + t = 0
+    \]
+    and autonomous $p$-Mahler 
+    \[
+        F(x^p) = P(F(x))
+    \]
+    where $P$ is a polynomial not depending on $x$.
+\end{enumerate}
+
+\subsection{Some work on our first open question}
+
+Oh I found some mistakes, \textcolor{red}{marked red}  and am about to fix them...
+
+\begin{prop}
+    Let $A(z)$ be the unique power series solutions to the equation
+    \[
+        A(z) = \ell(z)+\frac{n(z)}{2}\left(A(z)^2-A\left(z^2\right)\right),
+    \]
+    where $\ell(z), n(z) \in \C (t)$, $n(z) \ne 0$ and \textcolor{red}{$\ell(z) \ne kn(z)+1$} for some $k\in \C \setminus\{0\}$. Then $A(z)$ is transcendentally algebraic.
+\end{prop}
+
+\begin{proof}
+    First, we complete the square in the equation and rearrange it such that it fits the theorem of Nishioka. That is,
+    \begin{align*}
+        A(z^2) &= A(z)^2-\frac{2A(z)}{n(z)}+\frac{2\ell(z)}{n(z)} &
+        \Longleftrightarrow\\  \left(A(z^2)-\frac{1}{n(z^2)}\right)+\frac{1}{n(z^2)} &= \left(A(z)-\frac{1}{n(z)}\right)^2 -\frac{1}{n(z)^2}+\frac{2\ell(z)}{n(z)} &
+        \Longleftrightarrow \\
+        \left(A(z^2)-\frac{1}{n(z^2)}\right) &= \left(A(z)-\frac{1}{n(z)}\right)^2 +\frac{2\ell(z)}{n(z)}-\left(\frac{1}{n(z^2)}+\frac{1}{n(z)^2}\right)
+    \end{align*}
+    So, in terms of Nishioka's Theorem, we have for $  y(z)=A(z)-\frac{1}{n(z)}$,
+    \[ 
+        \tau:f(z)\mapsto f(z^2),\quad a=1, \quad d=2,\quad c=\frac{2\ell(z)n(z)n(z^2)-n(z)^2-n(z^2)}{n(z)^2n(z^2)}.
+    \] 
+If the solutions $A(z)$ is differentially transcendental, it has to hold that 
+    \[
+        \frac{2c'(z)}{c(z)} \ne \frac{\frac{d}{dz} c(z^2)}{c(z^2)} = 2z\frac{c'(z^2)}{c(z^2)}
+    \]
+    or equivalently
+    \[
+        c'(z)c(z^2) \ne zc'(z^2)c(z).
+    \]
+    The computation of these fractions is straightforward.
+    \textcolor{red}{Figure out which $n$ and $\ell$ satisfy this. The previous $c$ was wrong so the computations become more complicated.}
+\end{proof}
+
+\end{document}
+
+
